@@ -431,6 +431,10 @@ class Model():
         nr = self.frf.shape[0]
 
         irf = np.fft.irfft(self.frf[:, lower_ind:], n=nf)
+        # The IRF spans only the band [freq[lower_ind], freq[-1]], so its time
+        # step follows from the band width, not from the full spectrum.
+        freq_band_lower = self.freq[lower_ind]
+        sampling_time_band = 1 / (2 * (self.freq[-1] - freq_band_lower))
 
         assert irf.shape[1] > 4 * self.pol_order_high, "IRF is too short for the polynomial order."
 
@@ -462,8 +466,8 @@ class Model():
             sr = np.roots(beta[::-1]) # beta[0] is the constant term, beta[n] is the highest order term --> flip
 
             #sr = sr[np.isfinite(sr) & (np.abs(sr) < 1.0)]
-            poles = (np.log(sr) / self.sampling_time).astype(complex)
-            poles += 1j * 2.0*np.pi*self.freq_lower # add j*w_lower to frequencies to account for the lower limit
+            poles = (np.log(sr) / sampling_time_band).astype(complex)
+            poles += 1j * 2.0*np.pi*freq_band_lower # shift back from the band to absolute frequency
 
             f_poles, zeta = tools.complex_freq_to_freq_and_damp(poles)
 
