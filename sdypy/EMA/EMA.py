@@ -500,6 +500,10 @@ class Model():
             self.frf = np.column_stack((np.zeros((len(freq_start), self.frf.shape[0])).T, self.frf))
 
         lower_ind = np.argmin(np.abs(self.freq - self.freq_lower))
+        # With the 0 Hz line in the band, the estimated denominator comes out
+        # mirrored across the unit circle (all poles unstable), so the band
+        # always starts at the first line above 0 Hz (issue #34).
+        lower_ind = max(lower_ind, 1)
         n = self.pol_order_high * 2
         nf = 2 * (self.frf.shape[1] - 1)
         nr = self.frf.shape[0]
@@ -1114,6 +1118,8 @@ def _irfft_adjusted_lower_limit(x, low_lim, indices):
 
     nf = 2 * (x.shape[1] - 1)
     a = (np.fft.irfft(x, n=nf)[:, indices]) * nf
+    if low_lim == 0:
+        return a  # np.fft.irfft of an empty array returns uninitialised memory
     b = (np.fft.irfft(x[:, :low_lim], n=nf)[:, indices]) * nf
 
     return a - b
