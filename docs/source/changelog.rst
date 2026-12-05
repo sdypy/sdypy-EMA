@@ -1,6 +1,11 @@
 Change log
 ==========
 
+Unreleased
+----------
+
+- `Model.get_poles(method='lscf')` returned unstable poles (negative damping ratios) when `freq_lower` was 0 Hz. The LSCF band now always starts at the first frequency line above 0 Hz (#34).
+
 Version 0.32
 ------------
 
