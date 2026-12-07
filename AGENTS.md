@@ -30,7 +30,7 @@ CI matrix. Use `uv`:
 ```console
 uv venv && uv pip install -e ".[dev]"   # dev install: docs, test and build tools
 uv pip install -e ".[qt]"               # optional: Qt stability chart (PySide6)
-pytest                                  # Qt tests skip without a Qt binding
+pytest                                  # the test extra includes PySide6, so Qt tests run
 python -m build                         # sdist + wheel
 sphinx-build -b html docs/source docs/_build/html
 ```

@@ -49,14 +49,18 @@ docs = [
     "pydata-sphinx-theme",
     "sphinx-copybutton>=0.5.2",
 ]
-dev = [
-    "sdypy-EMA[docs]",
-    "twine",
-    "wheel",
+test = [
+    "sdypy-EMA[qt]",
     "pytest",
-    "build",
     "pyLump",
     "pyFRF>=1.4",
+]
+dev = [
+    "sdypy-EMA[docs]",
+    "sdypy-EMA[test]",
+    "twine",
+    "wheel",
+    "build",
     "flake8",
 ]
 
