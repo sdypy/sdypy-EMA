@@ -4,6 +4,7 @@ Change log
 Unreleased
 ----------
 
+- `Model.get_poles(method='lsce')` gave too high natural frequencies and wrong damping ratios when `freq_lower` was above 0 Hz: the poles were converted with the time step of the full spectrum instead of that of the band `[freq_lower, freq_upper]` (#32).
 - `Model.get_poles(method='lscf')` returned unstable poles (negative damping ratios) when `freq_lower` was 0 Hz. The LSCF band now always starts at the first frequency line above 0 Hz (#34).
 
 Version 0.32
