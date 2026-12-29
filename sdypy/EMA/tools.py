@@ -70,6 +70,13 @@ def MAC(phi_X, phi_A):
     if phi_X.shape[0] != phi_A.shape[0]:
         raise Exception(f'Mode shapes must have the same first dimension (phi_X: {phi_X.shape[0]}, phi_A: {phi_A.shape[0]})')
 
+    # Promote integer modes before the dot products to avoid overflow and
+    # truncation of fractional MAC values during normalization.
+    if phi_X.dtype.kind in 'biu':
+        phi_X = phi_X.astype(float)
+    if phi_A.dtype.kind in 'biu':
+        phi_A = phi_A.astype(float)
+
     MAC = np.abs(np.conj(phi_X).T @ phi_A)**2
     for i in range(phi_X.shape[1]):
         for j in range(phi_A.shape[1]):
