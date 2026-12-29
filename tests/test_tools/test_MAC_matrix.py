@@ -3,6 +3,16 @@ import numpy as np
 
 from sdypy import EMA as pyEMA
 
+
+@pytest.mark.parametrize("dtype", [np.int64, np.int8])
+def test_MAC_integer_modes(dtype):
+    X = np.array([10, 0], dtype=dtype)
+    A = np.array([[10, 0], [10, 10]], dtype=dtype)
+
+    np.testing.assert_allclose(pyEMA.MAC(X, A), [[0.5, 0.0]])
+    np.testing.assert_allclose(pyEMA.MAC(A[:, 0], X), 0.5)
+
+
 def test_MAC_matrix():
     """
     Test MAC matrix computation on simple complex vector matrices.
